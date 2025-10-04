@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>법학 도서관리 - 목록</title>
+  <meta name="description" content="Bootstrap 기반 법학 도서 CRUD 예제 - 목록" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./my.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <a class="visually-hidden-focusable skip-link" href="#main">본문 바로가기</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Law Books CRUD</a>
+    </div>
+  </nav>
+
+  <main id="main" class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3 m-0">도서 목록</h1>
+      <a class="btn btn-success" href="add.html" aria-label="도서 추가 페이지로 이동">추가</a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">제목</th>
+            <th scope="col">저자</th>
+            <th scope="col">출판사</th>
+            <th scope="col">출판년도</th>
+            <th scope="col">분야</th>
+            <th scope="col">상태</th>
+          </tr>
+        </thead>
+        <tbody id="book-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="py-4 text-center small text-muted">© <span id="year"></span> Law Books CRUD</footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function defaultBooks() {
+      return [
+        { id: 1,  title: "한국헌법론 (전정 21판)", author: "허영", publisher: "박영사", year: 2025, isbn: "9788957552766", category: "헌법",       status: "보유" },
+        { id: 2,  title: "행정법강의 (제21판)",     author: "박균성", publisher: "박영사", year: 2024, isbn: "9791130346076", category: "행정법",     status: "보유" },
+        { id: 3,  title: "형법총론",               author: "신동운", publisher: "법문사", year: 2023, isbn: "9788918914411", category: "형법",       status: "보유" },
+        { id: 4,  title: "형법각론",               author: "이재상·장영민·강동범", publisher: "박영사", year: 2025, isbn: "9791130324791", category: "형법", status: "보유" },
+        { id: 5,  title: "민법총칙",               author: "김준호", publisher: "법문사", year: 2025, isbn: "9788918915579", category: "민법",       status: "보유" },
+        { id: 6,  title: "물권법 (제18판)",         author: "김준호", publisher: "법문사", year: 2025, isbn: "9788918915586", category: "민법",       status: "보유" },
+        { id: 7,  title: "민사소송법",             author: "이재상·조균석·이창온", publisher: "박영사", year: 2024, isbn: "9791130345222", category: "민사소송법", status: "보유" },
+        { id: 8,  title: "행정쟁송법 (제7판)",      author: "하명호", publisher: "박영사", year: 2024, isbn: "9791130346557", category: "행정소송법", status: "보유" },
+        { id: 9,  title: "상법강의 (제13판)",       author: "송옥렬", publisher: "홍문사", year: 2023, isbn: "9788977707368", category: "상법",       status: "보유" },
+        { id: 10, title: "신국제법입문",           author: "정인섭", publisher: "박영사", year: 2024, isbn: "9791130346687", category: "국제법",     status: "보유" },
+        { id: 11, title: "지식재산의 이해",         author: "이규호", publisher: "박영사", year: 2020, isbn: "9791130337067", category: "지식재산권법", status: "보유" }
+      ];
+    }
+    function ensureSeed() {
+      if (!localStorage.getItem('books')) {
+        localStorage.setItem('books', JSON.stringify(defaultBooks()));
+      }
+    }
+    function getBooks() {
+      return JSON.parse(localStorage.getItem('books') || '[]');
+    }
+    function badgeClass(status) {
+      switch (status) {
+        case '보유': return 'text-bg-success';
+        case '대여중': return 'text-bg-warning';
+        default: return 'text-bg-secondary'; // 미보유 등
+      }
+    }
+
+    ensureSeed();
+    const tbody = document.getElementById('book-tbody');
+    const books = getBooks();
+
+    tbody.innerHTML = books.map((b, i) => `
+      <tr>
+        <th scope="row">${i+1}</th>
+        <td><a href="view.html?id=${b.id}" class="link-primary">${b.title}</a></td>
+        <td>${b.author}</td>
+        <td>${b.publisher}</td>
+        <td>${b.year}</td>
+        <td>${b.category}</td>
+        <td><span class="badge ${badgeClass(b.status)}">${b.status}</span></td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>

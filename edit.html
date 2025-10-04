@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>법학 도서관리 - 수정</title>
+  <meta name="description" content="Bootstrap 기반 법학 도서 CRUD 예제 - 수정" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./my.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <a class="visually-hidden-focusable skip-link" href="#main">본문 바로가기</a>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Law Books CRUD</a>
+    </div>
+  </nav>
+
+  <main id="main" class="container py-4">
+    <h1 class="h3 mb-3">도서 수정</h1>
+
+    <form id="edit-form" novalidate class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="title">제목 *</label>
+        <input class="form-control" id="title" required value="한국헌법론 (전정 21판)" />
+        <div class="invalid-feedback">제목은 필수입니다.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="author">저자 *</label>
+        <input class="form-control" id="author" required minlength="2" value="허영" />
+        <div class="invalid-feedback">저자는 2자 이상 입력하세요.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="publisher">출판사 *</label>
+        <input class="form-control" id="publisher" required value="박영사" />
+        <div class="invalid-feedback">출판사를 입력하세요.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="year">출판년도 *</label>
+        <input type="number" class="form-control" id="year" required value="2025" />
+        <div class="invalid-feedback">출판년도(1800~현재)를 올바르게 입력하세요.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="isbn">ISBN-13 *</label>
+        <input class="form-control" id="isbn" required value="9788957552766" />
+        <div class="invalid-feedback">하이픈 포함/미포함 13자리 숫자를 입력하세요.</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label" for="category">분야 *</label>
+        <select id="category" class="form-select" required>
+          <option>헌법</option><option>행정법</option><option>형법</option>
+          <option>민법</option><option>민사소송법</option><option>행정소송법</option>
+          <option>상법</option><option>국제법</option><option>지식재산권법</option>
+          <option>기타</option>
+        </select>
+        <div class="invalid-feedback">분야를 선택하세요.</div>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label" for="status">상태 *</label>
+        <select id="status" class="form-select" required>
+          <option selected>보유</option>
+          <option>대여중</option>
+          <option>미보유</option>
+        </select>
+        <div class="invalid-feedback">상태를 선택하세요.</div>
+      </div>
+
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">확인</button>
+        <a href="index.html" class="btn btn-outline-secondary">취소</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="py-4 text-center small text-muted">© <span id="year"></span> Law Books CRUD</footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    function isValidYear(y){ const n=Number(y), now=new Date().getFullYear(); return Number.isInteger(n)&&n>=1800&&n<=now; }
+    function isValidIsbn13(v){ const d=(v||'').replace(/-/g,''); return /^\d{13}$/.test(d); }
+
+    const form = document.getElementById('edit-form');
+    const yearIn = document.getElementById('year');
+    const isbnIn = document.getElementById('isbn');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      let ok = form.checkValidity();
+
+      if(!isValidYear(yearIn.value)){ yearIn.classList.add('is-invalid'); ok=false; } else yearIn.classList.remove('is-invalid');
+      if(!isValidIsbn13(isbnIn.value)){ isbnIn.classList.add('is-invalid'); ok=false; } else isbnIn.classList.remove('is-invalid');
+
+      if(ok){
+        if(confirm("게시물을 수정할까요?")){
+          location.href = "view.html";
+        }
+      } else {
+        form.classList.add('was-validated');
+      }
+    });
+  </script>
+</body>
+</html>
